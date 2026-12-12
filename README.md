@@ -1,0 +1,74 @@
+# Hôtel Rideau — Avis clients (projet UA3)
+
+Projet intégrateur du cours **Collecte et nettoyage des données**.
+L'Hôtel Rideau (Ottawa, entreprise fictive) veut savoir si ses données clients sont fiables, ce qui relie profil, dépenses et satisfaction, et ce que disent vraiment les commentaires.
+
+## Résultats clés
+
+| | |
+|---|---|
+| Lignes au départ | 211 |
+| Après doublons | 200 |
+| Après validation | 177 |
+| Après vérification (fichier propre) | **171** |
+| Corrélation note ↔ polarité | 0,68 (0,84 sans les 5 avis ironiques) |
+| Corrélation la plus forte avec un sens métier | Âge ↔ Nb_Sejours = −0,54 |
+
+## Structure
+
+```
+Hotel-Rideau/
+├── data/
+│   ├── raw/          avis_clients_hotel_rideau.xlsx      (export brut, jamais modifié)
+│   ├── interim/      rapport_validation.xlsx, journal_rejets.xlsx   (régénérés)
+│   └── processed/    avis_clients_propres.xlsx, avis_sentiments.xlsx, avis_anonymes.xlsx
+├── src/
+│   ├── extraction_validation.py   Phase 1 : lecture, validation, vérification
+│   ├── nettoyage.py               Phase 2 : normalisation, doublons, fichier propre
+│   └── sentiments.py              Phase 3 : TextBlob-fr, classement, ironie
+├── notebooks/
+│   ├── Lezoul_Yacine_UA3.ipynb    Livrable : parties A à D (autonome)
+│   └── Annexe_Partie_E.ipynb      Valeur ajoutée (utilise src/)
+├── app/
+│   └── app.py                     Démo Streamlit (bonus)
+├── requirements.txt
+└── README.md
+```
+
+## Démarrage rapide (2 commandes)
+
+```bash
+pip install -r requirements.txt
+jupyter notebook notebooks/Lezoul_Yacine_UA3.ipynb     # ou : streamlit run app/app.py
+```
+
+Les commandes se lancent depuis la racine du projet. Un environnement virtuel est recommandé (`python -m venv .venv`, puis `.venv\Scripts\activate` sous Windows).
+
+## Architecture
+
+La logique métier est **uniquement dans `src/`**. Les notebooks et l'app importent ces fonctions et ne les redéfinissent pas. Le notebook principal affiche leur code source (`inspect.getsource`) pour que la correction reste lisible dans le notebook.
+
+| Phase | Script | Entrée | Sortie |
+|---|---|---|---|
+| 1. Extraction et validation | `src/extraction_validation.py` | `data/raw/` | `data/interim/rapport_validation.xlsx` |
+| 2. Nettoyage et transformation | `src/nettoyage.py` | `data/raw/` | `data/processed/avis_clients_propres.xlsx`, `data/interim/journal_rejets.xlsx` |
+| 3. Sentiments et chargement | `src/sentiments.py` | `data/processed/avis_clients_propres.xlsx` | `data/processed/avis_sentiments.xlsx` |
+
+Pipeline en ligne de commande :
+
+```bash
+python src/extraction_validation.py
+python src/nettoyage.py            # --recuperer : corrige aussi les formats récupérables (173 lignes au lieu de 171)
+python src/sentiments.py
+```
+
+L'app Streamlit (bonus) a trois onglets : analyser un avis saisi, valider une fiche client et explorer les données propres. Si `data/processed/` est vide, elle exécute le pipeline en mémoire.
+
+## Démarche
+
+1. **Validation** : une règle par colonne (regex, plages, dates réelles).
+2. **Vérification** : cohérence âge / date de naissance et code postal / province.
+3. **Nettoyage** : normalisation, doublons, revalidation, export.
+4. **Heatmaps** : corrélations globales, comparaison Homme / Femme, redondances.
+5. **Sentiments** : TextBlob-fr, validation des scores (une subjectivité de 9,27 est ramenée à 1), détection des erreurs (ironie, mots hors lexique).
+6. **Annexe E** : récupération des formats, journal des rejets, indicateurs métier, correction de l'ironie, thèmes, clients à risque, pseudonymisation (Loi 25).
