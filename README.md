@@ -64,6 +64,19 @@ python src/sentiments.py
 
 L'app Streamlit (bonus) a trois onglets : analyser un avis saisi, valider une fiche client et explorer les données propres. Si `data/processed/` est vide, elle exécute le pipeline en mémoire.
 
+## Déploiement (Streamlit Community Cloud)
+
+1. Pousser le projet sur GitHub (dépôt public, ou privé avec l'accès accordé à Streamlit).
+2. Aller sur [share.streamlit.io](https://share.streamlit.io) et se connecter avec GitHub.
+3. **Create app** → **Deploy a public app from GitHub**, puis remplir :
+   - Repository : `lezoul/Hotel-Rideau`
+   - Branch : `main`
+   - Main file path : `app/app.py`
+   - Advanced settings → Python version : **3.12**
+4. **Deploy**. Les dépendances de `requirements.txt` (à la racine) s'installent automatiquement.
+
+L'app lit `data/processed/avis_sentiments.xlsx` (versionné). Si le fichier manque, elle exécute le pipeline à partir de `data/raw/`. Aucun secret ni fichier de configuration n'est nécessaire. Chaque `git push` sur `main` redéploie l'app.
+
 ## Démarche
 
 1. **Validation** : une règle par colonne (regex, plages, dates réelles).
