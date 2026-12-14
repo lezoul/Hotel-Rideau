@@ -21,7 +21,7 @@ REF_PROVINCE = {"ON": "KLMNP", "QC": "GHJ", "NB": "E", "MB": "R", "BC": "V", "NS
 
 # --- Validation (une fonction par colonne) ---------------------------------
 def valider_nom(v):
-    return isinstance(v, str) and bool(re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ\s-]{2,50}", v))
+    return isinstance(v, str) and bool(re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ -]{2,50}", v))
 
 def valider_courriel(v):
     motif = r"[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"

@@ -1,6 +1,10 @@
 # Hôtel Rideau — Avis clients (projet UA3)
 
-Projet intégrateur du cours **Collecte et nettoyage des données**.
+Projet intégrateur UA3 du cours **Collecte et nettoyage des données**, réalisé en travail individuel par **Yacine Lezoul**.
+
+- Code source : https://github.com/lezoul/Hotel-Rideau
+- Application de démonstration : *(lien Streamlit à ajouter après le déploiement)*
+
 L'Hôtel Rideau (Ottawa, entreprise fictive) veut savoir si ses données clients sont fiables, ce qui relie profil, dépenses et satisfaction, et ce que disent vraiment les commentaires.
 
 ## Résultats clés
@@ -13,6 +17,15 @@ L'Hôtel Rideau (Ottawa, entreprise fictive) veut savoir si ses données clients
 | Après vérification (fichier propre) | **171** |
 | Corrélation note ↔ polarité | 0,68 (0,84 sans les 5 avis ironiques) |
 | Corrélation la plus forte avec un sens métier | Âge ↔ Nb_Sejours = −0,54 |
+
+## Livrables de l'énoncé
+
+| Livrable demandé | Emplacement |
+|---|---|
+| Notebook exécuté `Nom_Prenom_UA3.ipynb` | `notebooks/Lezoul_Yacine_UA3.ipynb` |
+| Fichier `avis_clients_propres.xlsx` | `data/processed/avis_clients_propres.xlsx` |
+
+Les autres fichiers (annexe E, scripts, app) sont un bonus.
 
 ## Structure
 
@@ -27,7 +40,7 @@ Hotel-Rideau/
 │   ├── nettoyage.py               Phase 2 : normalisation, doublons, fichier propre
 │   └── sentiments.py              Phase 3 : TextBlob-fr, classement, ironie
 ├── notebooks/
-│   ├── Lezoul_Yacine_UA3.ipynb    Livrable : parties A à D (autonome)
+│   ├── Lezoul_Yacine_UA3.ipynb    Livrable : parties A à D (importe src/)
 │   └── Annexe_Partie_E.ipynb      Valeur ajoutée (utilise src/)
 ├── app/
 │   └── app.py                     Démo Streamlit (bonus)
@@ -42,7 +55,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/Lezoul_Yacine_UA3.ipynb     # ou : streamlit run app/app.py
 ```
 
-Les commandes se lancent depuis la racine du projet. Un environnement virtuel est recommandé (`python -m venv .venv`, puis `.venv\Scripts\activate` sous Windows).
+Prérequis : Python 3.11 ou plus récent. Les commandes se lancent depuis la racine du projet. Un environnement virtuel est recommandé (`python -m venv .venv`, puis `.venv\Scripts\activate` sous Windows).
 
 ## Architecture
 

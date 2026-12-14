@@ -58,7 +58,7 @@ def analyser(df):
     avis = df.dropna(subset=["Commentaire"]).copy()
     avis = avis[avis["Commentaire"].str.strip() != ""]
     avis["Commentaire_Propre"] = avis["Commentaire"].apply(nettoyer_texte)
-    brut = avis["Commentaire"].apply(lambda t: tb(t).sentiment)
+    brut = avis["Commentaire_Propre"].apply(lambda t: tb(t).sentiment)
     avis["Hors_Bornes"] = brut.apply(lambda s: not (-1 <= s[0] <= 1 and 0 <= s[1] <= 1))
     scores = avis["Commentaire_Propre"].apply(scorer)
     avis["Polarite"], avis["Subjectivite"] = scores.str[0], scores.str[1]
