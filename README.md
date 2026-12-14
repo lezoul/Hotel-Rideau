@@ -3,7 +3,7 @@
 Projet intégrateur UA3 du cours **Collecte et nettoyage des données**, réalisé en travail individuel par **Yacine Lezoul**.
 
 - Code source : https://github.com/lezoul/Hotel-Rideau
-- Application de démonstration : *(lien Streamlit à ajouter après le déploiement)*
+- Application de démonstration : https://hotel-rideau.streamlit.app/
 
 L'Hôtel Rideau (Ottawa, entreprise fictive) veut savoir si ses données clients sont fiables, ce qui relie profil, dépenses et satisfaction, et ce que disent vraiment les commentaires.
 
