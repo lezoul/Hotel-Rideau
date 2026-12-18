@@ -1,4 +1,4 @@
-# Hôtel Rideau — Avis clients (projet UA3)
+# Hôtel Rideau : avis clients (projet UA3)
 
 Projet intégrateur UA3 du cours **Collecte et nettoyage des données**, réalisé en travail individuel par **Yacine Lezoul**.
 
@@ -16,7 +16,7 @@ L'Hôtel Rideau (Ottawa, entreprise fictive) veut savoir si ses données clients
 | Après validation | 177 |
 | Après vérification (fichier propre) | **171** |
 | Corrélation note ↔ polarité | 0,68 (0,84 sans les 5 avis ironiques) |
-| Corrélation la plus forte avec un sens métier | Âge ↔ Nb_Sejours = −0,54 |
+| Corrélation la plus forte avec un sens métier | Âge ↔ Nb_Sejours = -0,54 |
 
 ## Livrables de l'énoncé
 
@@ -34,14 +34,15 @@ Hotel-Rideau/
 ├── data/
 │   ├── raw/          avis_clients_hotel_rideau.xlsx      (export brut, jamais modifié)
 │   ├── interim/      rapport_validation.xlsx, journal_rejets.xlsx   (régénérés)
-│   └── processed/    avis_clients_propres.xlsx, avis_sentiments.xlsx, avis_anonymes.xlsx
+│   └── processed/    avis_clients_propres.xlsx, avis_sentiments.xlsx, avis_anonymes.xlsx, avis_camembert.xlsx
 ├── src/
 │   ├── extraction_validation.py   Phase 1 : lecture, validation, vérification
 │   ├── nettoyage.py               Phase 2 : normalisation, doublons, fichier propre
 │   └── sentiments.py              Phase 3 : TextBlob-fr, classement, ironie
 ├── notebooks/
 │   ├── Lezoul_Yacine_UA3.ipynb    Livrable : parties A à D (importe src/)
-│   └── Annexe_Partie_E.ipynb      Valeur ajoutée (utilise src/)
+│   ├── Annexe_Partie_E.ipynb      Valeur ajoutée (utilise src/)
+│   └── Annexe_CamemBERT.ipynb     TextBlob face à CamemBERT (scores en cache)
 ├── app/
 │   └── app.py                     Démo Streamlit (bonus)
 ├── requirements.txt
@@ -59,7 +60,7 @@ Prérequis : Python 3.11 ou plus récent. Les commandes se lancent depuis la rac
 
 ## Architecture
 
-La logique métier est **uniquement dans `src/`**. Les notebooks et l'app importent ces fonctions et ne les redéfinissent pas. Le notebook principal affiche leur code source (`inspect.getsource`) pour que la correction reste lisible dans le notebook.
+La logique métier est **uniquement dans `src/`**. Les notebooks et l'app importent ces fonctions et ne les redéfinissent pas. Dans le notebook principal, un commentaire en tête de cellule indique le script où se trouve chaque fonction utilisée.
 
 | Phase | Script | Entrée | Sortie |
 |---|---|---|---|
@@ -75,7 +76,7 @@ python src/nettoyage.py            # --recuperer : corrige aussi les formats ré
 python src/sentiments.py
 ```
 
-L'app Streamlit (bonus) a trois onglets : analyser un avis saisi, valider une fiche client et explorer les données propres. Si `data/processed/` est vide, elle exécute le pipeline en mémoire.
+L'app Streamlit (bonus) a trois onglets : analyser un avis saisi (TextBlob, et CamemBERT si `torch` est installé), valider une fiche client et explorer les données propres. CamemBERT n'est chargé qu'à la demande ; s'il est absent, la section est simplement masquée. Si `data/processed/` est vide, elle exécute le pipeline en mémoire.
 
 ## Déploiement (Streamlit Community Cloud)
 
@@ -97,4 +98,6 @@ L'app lit `data/processed/avis_sentiments.xlsx` (versionné). Si le fichier manq
 3. **Nettoyage** : normalisation, doublons, revalidation, export.
 4. **Heatmaps** : corrélations globales, comparaison Homme / Femme, redondances.
 5. **Sentiments** : TextBlob-fr, validation des scores (une subjectivité de 9,27 est ramenée à 1), détection des erreurs (ironie, mots hors lexique).
-6. **Annexe E** : récupération des formats, journal des rejets, indicateurs métier, correction de l'ironie, thèmes, clients à risque, pseudonymisation (Loi 25).
+6. **Qualité du classement** : précision par rapport à la note, seuils réglés par une boucle à petit pas (contrôlés par validation croisée), sentiment par thème.
+7. **Annexe CamemBERT** : comparaison avec un modèle de langue français pré-entraîné (`cmarkea/distilcamembert-base-sentiment`).
+8. **Annexe E** : récupération des formats, journal des rejets, indicateurs métier, correction de l'ironie, thèmes, clients à risque, pseudonymisation (Loi 25).
